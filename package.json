@@ -1,0 +1,107 @@
+{
+    "name":  "mifi-connect",
+    "productName":  "MiFi Connect",
+    "version":  "0.1.0",
+    "description":  "Universal MiFi management desktop application for Windows",
+    "main":  "dist-electron/main/index.js",
+    "author":  "MiFi Connect",
+    "license":  "MIT",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+                    "dev:renderer":  "vite",
+                    "dev:electron":  "wait-on tcp:5173 \u0026\u0026 tsc -p tsconfig.electron.json \u0026\u0026 electron .",
+                    "build":  "npm run build:renderer \u0026\u0026 npm run build:electron \u0026\u0026 node scripts/copy-wasm.mjs",
+                    "build:renderer":  "vite build",
+                    "build:electron":  "tsc -p tsconfig.electron.json",
+                    "typecheck":  "tsc --noEmit \u0026\u0026 tsc -p tsconfig.electron.json --noEmit",
+                    "lint":  "eslint . --ext .ts,.tsx",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest",
+                    "test:e2e":  "playwright test",
+                    "pack":  "npm run build \u0026\u0026 electron-builder --dir",
+                    "dist":  "npm run build \u0026\u0026 electron-builder --win nsis portable",
+                    "postinstall":  "node scripts/copy-wasm.mjs"
+                },
+    "dependencies":  {
+                         "lucide-react":  "^0.468.0",
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1",
+                         "react-router-dom":  "^6.28.0",
+                         "sql.js":  "^1.11.0",
+                         "zod":  "^3.23.8"
+                     },
+    "devDependencies":  {
+                            "@playwright/test":  "^1.49.1",
+                            "@testing-library/jest-dom":  "^6.6.3",
+                            "@testing-library/react":  "^16.1.0",
+                            "@testing-library/user-event":  "^14.5.2",
+                            "@types/node":  "^22.10.1",
+                            "@types/react":  "^18.3.12",
+                            "@types/react-dom":  "^18.3.1",
+                            "@types/sql.js":  "^1.4.9",
+                            "@typescript-eslint/eslint-plugin":  "^8.17.0",
+                            "@typescript-eslint/parser":  "^8.17.0",
+                            "@vitejs/plugin-react":  "^4.3.4",
+                            "autoprefixer":  "^10.4.20",
+                            "concurrently":  "^9.1.0",
+                            "electron":  "^33.2.1",
+                            "electron-builder":  "^25.1.8",
+                            "eslint":  "^9.16.0",
+                            "eslint-plugin-react-hooks":  "^5.0.0",
+                            "jsdom":  "^25.0.1",
+                            "postcss":  "^8.4.49",
+                            "prettier":  "^3.4.2",
+                            "tailwindcss":  "^3.4.16",
+                            "typescript":  "^5.7.2",
+                            "vite":  "^6.0.3",
+                            "vitest":  "^2.1.8",
+                            "wait-on":  "^8.0.1"
+                        },
+    "build":  {
+                  "appId":  "com.mificonnect.app",
+                  "productName":  "MiFi Connect",
+                  "directories":  {
+                                      "output":  "release",
+                                      "buildResources":  "build"
+                                  },
+                  "files":  [
+                                "dist/**/*",
+                                "dist-electron/**/*",
+                                "package.json"
+                            ],
+                  "extraResources":  [
+                                         {
+                                             "from":  "resources/",
+                                             "to":  "resources/",
+                                             "filter":  [
+                                                            "**/*"
+                                                        ]
+                                         }
+                                     ],
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             },
+                                             {
+                                                 "target":  "portable",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "artifactName":  "${productName}-${version}-${arch}.${ext}"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "MiFi Connect"
+                           }
+              }
+}
