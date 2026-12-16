@@ -1,0 +1,84 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f4f9;
+  --border: #dbe4f0;
+  --text: #132238;
+  --muted: #5d6f85;
+  --navy: #0b1f3a;
+  --accent: #2f73bf;
+  --success: #1f9d63;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a1524;
+  --surface: #111f33;
+  --surface-2: #16283f;
+  --border: #243a57;
+  --text: #e8eef7;
+  --muted: #9fb1c9;
+  --navy: #081426;
+  --accent: #4c93e0;
+  --success: #34c77f;
+  --warning: #f0a33a;
+  --danger: #f06a6a;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+* { box-sizing: border-box; }
+
+button { font: inherit; }
+input, select, textarea { font: inherit; color: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #b9c9dd; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+.dark ::-webkit-scrollbar-thumb { background: #35506f; border: 2px solid transparent; background-clip: content-box; }
+
+@layer components {
+  .panel {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-panel;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-sm font-medium transition-colors;
+    @apply hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-1;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-brand-800 text-white border-brand-800 hover:bg-brand-700;
+  }
+  .btn-danger {
+    @apply text-red-700 border-red-200 bg-red-50 hover:bg-red-100 dark:text-red-300 dark:border-red-900 dark:bg-red-950/30;
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-sm;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:border-transparent;
+  }
+  .label {
+    @apply block text-sm font-medium text-[var(--text)] mb-1.5;
+  }
+  .muted { color: var(--muted); }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium border;
+  }
+}
